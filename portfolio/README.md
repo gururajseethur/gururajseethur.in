@@ -166,6 +166,8 @@ To plug in the real animation:
 
 ## 10. Build and deploy
 
+Open a pull request against `main` for portfolio updates. Keep the PR branch up to date with `main` and wait for the Netlify Deploy Preview and its checks before merging. A merge to `main` starts the automatic production deploy.
+
 ```bash
 npm run build      # → dist/
 ```
