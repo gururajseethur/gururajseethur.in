@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050A19">
+  <title>Gururaj Seethur — Cybersecurity &amp; Creative Production</title>
+  <meta name="description" content="Portfolio of Gururaj Seethur: defensive cybersecurity engineering, AI-assisted SOC tooling, security homelab architecture, and creative production.">
+  <link rel="icon" type="image/png" href="/src/assets/logo/gs-logo.png">
+</head>
+<body>
+  <div id="app">
+    <!-- ===== GLOBAL CONTROLS ===== -->
+    <div id="introControls" role="region" aria-label="Intro controls">
+      <nav id="introQuickNav" class="intro-quick-nav" aria-label="Direct portfolio navigation">
+        <a class="intro-nav-link" data-route="cyber" href="/cybersecurity">Cybersecurity</a>
+        <a class="intro-nav-link" data-route="creative" href="/creative">Creative</a>
+        <a class="intro-nav-link" data-route="archive" href="/archive">Archive</a>
+        <a class="intro-nav-link" data-route="contact" href="/contact">Contact</a>
+      </nav>
+      <button id="skipBtn" class="btn-ghost skip-btn" type="button" hidden>Skip intro <span aria-hidden="true">→</span></button>
+    </div>
+
+    <!-- ===== HOME SCENE (main intro + live homepage) ===== -->
+    <main id="stage" aria-labelledby="home-title">
+      <h1 id="home-title" class="visually-hidden">Gururaj Seethur</h1>
+      <canvas id="bg" aria-hidden="true"></canvas>
+
+      <!-- Everything inside #world shares ONE camera transform (logo, portrait, eye layers). -->
+      <div id="world">
+        <div id="logoLayer" aria-hidden="true">
+          <div id="logo3d">
+            <canvas id="logoWire"></canvas>
+            <img id="logoSolid" alt="" decoding="async">
+            <div id="logoSheen"></div>
+          </div>
+        </div>
+        <div id="portraitLayer">
+          <img id="portraitImg" alt="Portrait of Gururaj Seethur" decoding="async">
+          <!-- eye canvases are inserted here by src/scenes/home/eyes.js -->
+        </div>
+      </div>
+
+      <canvas id="fx" aria-hidden="true"></canvas>
+      <canvas id="portal" aria-hidden="true"></canvas>
+
+      <section id="terminal" aria-label="Boot sequence"></section>
+
+      <div id="homeUi" hidden>
+        <div class="side-tint creative" aria-hidden="true"></div>
+        <div class="side-tint cyber" aria-hidden="true"></div>
+        <nav class="home-utility-nav" aria-label="Direct pages">
+          <a class="home-util-link" data-route="archive" href="/archive">Archive</a>
+          <a class="home-util-link" data-route="contact" href="/contact">Contact</a>
+        </nav>
+        <nav class="eye-nav" aria-label="Choose a portfolio">
+          <button class="eye-label" data-eye="creative" type="button">
+            <span class="k" aria-hidden="true">01</span>
+            <span class="t">Creative</span>
+            <span class="s">Video editing &amp; production</span>
+          </button>
+          <button class="eye-label" data-eye="cyber" type="button">
+            <span class="k" aria-hidden="true">02</span>
+            <span class="t">Cybersecurity</span>
+            <span class="s">Defensive engineering</span>
+          </button>
+        </nav>
+        <button class="eye-hit" data-eye="creative" type="button" aria-label="Enter the creative portfolio through the camera-lens eye"></button>
+        <button class="eye-hit" data-eye="cyber" type="button" aria-label="Enter the cybersecurity portfolio through the scanning eye"></button>
+        <p class="home-hint" aria-live="polite"></p>
+        <button class="enter-btn btn-solid" type="button" hidden>Enter</button>
+        <button class="replay-btn btn-ghost" type="button">Replay intro</button>
+      </div>
+    </main>
+
+    <!-- ===== PORTFOLIO INTROS ===== -->
+    <section id="cyberIntro" class="intro-layer" hidden aria-label="Cybersecurity introduction">
+      <canvas aria-hidden="true"></canvas>
+      <img class="cyber-intro-logo" alt="" aria-hidden="true">
+    </section>
+    <section id="creativeIntro" class="intro-layer" hidden aria-label="Creative introduction">
+      <canvas aria-hidden="true"></canvas>
+    </section>
+
+    <!-- ===== PORTFOLIO CONTENT ===== -->
+    <main id="cyberPage" class="page page-cyber" hidden tabindex="-1"></main>
+    <main id="studyPage" class="page page-cyber page-study" hidden tabindex="-1"></main>
+    <main id="creativePage" class="page page-creative" hidden tabindex="-1"></main>
+    <main id="archivePage" class="page page-cyber page-archive" hidden tabindex="-1"></main>
+    <main id="contactPage" class="page page-cyber page-contact" hidden tabindex="-1"></main>
+
+  </div>
+
+  <!-- Static fallback: shown only if the animated experience cannot start. -->
+  <nav id="fallback" aria-label="Site navigation">
+    <p class="fb-name">Gururaj Seethur</p>
+    <a href="/cybersecurity">Cybersecurity portfolio</a>
+    <a href="/creative">Creative portfolio</a>
+    <a href="/archive">Project &amp; work archive</a>
+    <a href="/contact">Contact</a>
+    <noscript><a href="mailto:gururajseethur@gmail.com">Email Gururaj</a></noscript>
+  </nav>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

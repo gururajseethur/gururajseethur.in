@@ -1,0 +1,12 @@
+node_modules
+dist
+dist-single
+.netlify
+.env
+.env.*
+
+# Reference media stays in the local working copy.
+src/assets/cyber/*.mp4
+src/assets/cyber/*.webm
+src/assets/cyber/collage-*.webp
+source-assets/

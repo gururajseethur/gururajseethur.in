@@ -1,0 +1,73 @@
+/* HOME SCENE LAYERS */
+#stage { position: absolute; inset: 0; overflow: hidden; touch-action: pinch-zoom; }
+#bg, #fx, #portal { position: absolute; left: 0; top: 0; pointer-events: none; }
+#fx { z-index: 4; }
+#portal { z-index: 5; opacity: 0; }
+
+#world {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  transform-origin: 0 0;
+  z-index: 2;
+}
+.is-zooming #world, [data-state="EYE_ZOOM"] #world, [data-state="RETURN_HOME"] #world { will-change: transform, opacity; }
+
+#logoLayer { position: absolute; visibility: hidden; }
+#logo3d {
+  position: absolute; inset: 0;
+  transform-origin: 50% 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+#logo3d > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+#logoSolid { opacity: 0; }
+#logoWire { opacity: 0; mix-blend-mode: screen; }
+#logoSheen {
+  opacity: 0;
+  /* Brushed-metal light sweep: broad soft wing + narrow hot core + faint cyan edge. */
+  background:
+    linear-gradient(112deg, transparent 47.2%, rgba(255, 255, 255, 0.95) 49.6%, rgba(255, 255, 255, 1) 50%, rgba(220, 250, 255, 0.85) 50.5%, transparent 52.6%),
+    linear-gradient(112deg, transparent 38%, rgba(255, 255, 255, 0.28) 46%, rgba(255, 255, 255, 0.32) 50%, rgba(170, 235, 255, 0.18) 55%, transparent 63%);
+  background-size: 300% 100%;
+  mix-blend-mode: screen;
+  -webkit-mask: var(--logo-mask) center / 100% 100% no-repeat;
+  mask: var(--logo-mask) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+#portraitLayer { position: absolute; }
+#portraitImg { width: 100%; height: 100%; visibility: hidden; user-select: none; -webkit-user-drag: none; }
+.eye-layer { position: absolute; pointer-events: none; }
+.face-detail { position: absolute; opacity: 0; pointer-events: none; user-select: none; will-change: opacity; }
+.face-detail:not(.is-loaded) { display: none; }
+
+.no-portrait #portraitLayer { display: none; }
+.no-logo #logoLayer { display: none; }
+
+/* PORTFOLIO INTRO LAYERS */
+.intro-layer { position: absolute; inset: 0; z-index: 20; }
+.intro-layer canvas { position: absolute; left: 0; top: 0; }
+.cyber-intro-logo { position: absolute; opacity: 0; transform-origin: 50% 50%; z-index: 2; }
+.fx-clip { position: absolute; z-index: 1; pointer-events: none; opacity: 0; object-fit: fill; }
+.intro-layer, .page { will-change: clip-path; }
+
+/* Background layers: static gradient + GPU-drifted smoke (no per-frame canvas work) */
+#stage { background: #000; }
+.bg-base {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: 0;
+  background: linear-gradient(to bottom right, #030304 0%, #0a0a0c 60%, #121215 100%);
+}
+.bg-smoke {
+  position: absolute; left: 0; top: 0; width: 200%; height: 100%;
+  animation: bg-drift 83s linear infinite; will-change: transform;
+}
+.bg-shade { position: absolute; inset: 0; background: linear-gradient(to right, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 60%); }
+@keyframes bg-drift { to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .bg-smoke { animation: none; } }
+
+/* Eye-journey defocus vignette: authored for an iris radius of 100 px, moved/scaled on the GPU. */
+.zoom-vignette {
+  position: absolute; left: -1000px; top: -1000px; width: 2000px; height: 2000px; z-index: 5;
+  pointer-events: none; opacity: 0; transform-origin: 1000px 1000px; will-change: transform, opacity;
+  background: radial-gradient(circle at center, rgba(0,0,0,0) 160px, rgba(0,0,0,0.9) 450px);
+}
+#portal { z-index: 6; }

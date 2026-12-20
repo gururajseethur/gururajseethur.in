@@ -1,0 +1,165 @@
+/* HOME INTERACTION UI — minimal, never covering the portrait */
+#homeUi { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; transition: opacity 0.8s ease; }
+#homeUi.is-ready { opacity: 1; }
+#homeUi.is-committed { opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s linear 0.3s; }
+.journey-committed .layout-switcher, .journey-committed #skipBtn { opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+#homeUi button { pointer-events: auto; }
+
+/* Side emphasis: very soft light on the active half. */
+.side-tint { position: absolute; top: 0; bottom: 0; width: 50%; opacity: 0; pointer-events: none; }
+.side-tint.creative { left: 0; background: radial-gradient(ellipse at 20% 45%, rgba(230, 236, 245, 0.09), transparent 65%); }
+.side-tint.cyber { right: 0; background: radial-gradient(ellipse at 80% 45%, rgba(25, 230, 240, 0.11), transparent 65%); }
+
+/* Labels */
+.eye-label {
+  position: absolute; left: 0; top: 0;
+  display: grid; grid-template-columns: auto auto; column-gap: 10px; align-items: baseline;
+  background: none; border: 0; padding: 10px 4px;
+  color: rgba(244, 247, 250, 0.62);
+  text-align: left;
+  transition: color 0.35s, opacity 0.35s;
+}
+.eye-label .k { font: 11px var(--font-terminal); color: var(--cyan); opacity: 0.8; }
+.eye-label .t { font: 700 clamp(13px, 1.05vw, 19px) var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; }
+.eye-label .s { grid-column: 2; font: 12px var(--font-terminal); letter-spacing: 0.06em; opacity: 0.7; margin-top: 4px; }
+.eye-label::after {
+  content: ''; position: absolute; top: 50%; width: 0; height: 1px; background: currentColor; opacity: 0.6;
+  transition: width 0.45s ease;
+}
+[data-active="creative"] .eye-label[data-eye="creative"],
+[data-active="cyber"] .eye-label[data-eye="cyber"] { color: #fff; }
+[data-active="cyber"] .eye-label[data-eye="cyber"] .t { color: var(--cyan); text-shadow: 0 0 12px rgba(25, 230, 240, 0.6); }
+[data-active="creative"] .eye-label[data-eye="creative"] .t { text-shadow: 0 0 12px rgba(255, 255, 255, 0.45); }
+
+/* Desktop / landscape: labels sit beside the portrait at eye height. */
+.is-landscape .eye-label { transform: translate(var(--x, 0px), var(--y, 0px)) translateY(-50%); }
+.is-landscape .eye-label[data-eye="creative"] { transform: translate(var(--x, 0px), var(--y, 0px)) translate(-100%, -50%); text-align: right; direction: rtl; }
+.is-landscape .eye-label[data-eye="creative"] > * { direction: ltr; }
+.is-landscape [data-active="creative"] .eye-label[data-eye="creative"]::after { width: 40px; left: calc(100% + 10px); }
+.is-landscape [data-active="cyber"] .eye-label[data-eye="cyber"]::after { width: 40px; right: calc(100% + 10px); }
+
+/* Phones held upright: two clear buttons along the bottom, in the thumb zone. */
+.is-portrait .eye-nav {
+  position: absolute; left: 0; right: 0; bottom: calc(14px + var(--safe-bottom));
+  display: flex; justify-content: space-between; padding: 0 calc(14px + var(--safe-left)) 0 calc(14px + var(--safe-right));
+  pointer-events: none;
+}
+.is-portrait .eye-label {
+  position: relative; min-height: 56px; min-width: 44%;
+  padding: 10px 14px; border-radius: 14px;
+  background: rgba(4, 8, 12, 0.55); border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.is-portrait .eye-label { width: 48%; min-width: 0; justify-content: start; }
+.is-portrait .eye-label .t { font-size: 12px; letter-spacing: 0.07em; }
+.is-portrait .eye-label .s { font-size: 10.5px; }
+.is-portrait .eye-label[data-eye="cyber"] { border-color: rgba(25, 230, 240, 0.3); }
+.is-portrait [data-selected="cyber"] .eye-label[data-eye="cyber"] { border-color: var(--cyan); box-shadow: 0 0 18px rgba(25, 230, 240, 0.3); }
+.is-portrait [data-selected="creative"] .eye-label[data-eye="creative"] { border-color: rgba(255, 255, 255, 0.7); }
+
+/* Invisible, generous hit targets over each eye (focus ring only for keyboard users). */
+.eye-hit {
+  position: absolute; left: 0; top: 0;
+  background: transparent; border: 0; padding: 0; border-radius: 50%;
+}
+.eye-hit:focus-visible { box-shadow: 0 0 0 2px var(--cyan); }
+
+.home-hint {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  bottom: calc(22px + var(--safe-bottom));
+  margin: 0; font: 12px var(--font-terminal); letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(244, 247, 250, 0.7); white-space: nowrap;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: color 0.3s;
+}
+.is-portrait .home-hint { bottom: calc(104px + var(--safe-bottom)); font-size: 11px; }
+.needs-side .home-hint { color: var(--cyan); }
+.is-previewing .home-hint, .is-previewing .eye-label, .is-previewing .replay-btn, .is-previewing .home-utility-nav { opacity: 0; pointer-events: none; }
+
+.home-utility-nav {
+  position: absolute;
+  left: calc(18px + var(--safe-left));
+  top: calc(18px + var(--safe-top));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+  transition: opacity 0.3s ease;
+}
+.home-util-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(143, 220, 255, 0.24);
+  background: rgba(5, 10, 25, 0.62);
+  color: rgba(241, 247, 255, 0.84);
+  font: 500 12px var(--font-body);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.home-util-link:hover, .home-util-link:focus-visible {
+  border-color: var(--arctic-cyan);
+  color: var(--ice-white);
+  background: rgba(13, 20, 39, 0.88);
+}
+
+.enter-btn { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(132px + var(--safe-bottom)); }
+.is-landscape .enter-btn { bottom: calc(60px + var(--safe-bottom)); }
+
+.replay-btn {
+  position: absolute; right: calc(18px + var(--safe-right)); top: calc(18px + var(--safe-top));
+  font-size: 11px; opacity: 0.55; min-height: 40px;
+}
+.replay-btn:hover, .replay-btn:focus-visible { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  #homeUi, .eye-label, .eye-label::after { transition: none; }
+}
+
+.home-hint:empty { display: none; }
+
+/* Development layout switcher (only with ?layout or ?dev) */
+.layout-switcher {
+  position: fixed; z-index: 80; left: 50%; top: calc(14px + var(--safe-top)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 12px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6); border: 1px dashed rgba(255, 210, 122, 0.6);
+  font: 11px var(--font-terminal); letter-spacing: 0.1em; text-transform: uppercase; color: #ffd27a;
+}
+.layout-switcher button { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.3); background: transparent; color: #fff; font: 12px var(--font-terminal); }
+.layout-switcher button.on { background: #ffd27a; color: #000; border-color: #ffd27a; }
+@media (pointer: coarse) { .is-landscape .eye-label { min-height: 48px; padding: 12px 8px; } }
+.is-portrait .layout-switcher { top: calc(66px + var(--safe-top)); }
+
+/* ---- Revision 3: readable navigation text (less tiny futuristic type) ---- */
+.eye-label .t { font-size: clamp(14px, 1.1vw, 20px); letter-spacing: 0.12em; }
+.eye-label .s { font: 13px/1.35 var(--font-body); letter-spacing: 0.01em; opacity: 0.82; }
+.eye-label .k { font-size: 12px; }
+.home-hint { font: 13px var(--font-body); letter-spacing: 0.02em; text-transform: none; color: rgba(244, 247, 250, 0.82);
+  background: rgba(0, 0, 0, 0.62); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.replay-btn { font: 12px var(--font-body); letter-spacing: 0.02em; text-transform: none; opacity: 0.7; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(0, 0, 0, 0.55); }
+
+/* Phones: high-contrast portfolio buttons (solid backgrounds — no costly backdrop blur). */
+.is-portrait .eye-label {
+  background: rgba(5, 8, 12, 0.88); border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: none; -webkit-backdrop-filter: none; color: #fff;
+}
+.is-portrait .eye-label .t { font-size: 14px; letter-spacing: 0.08em; color: #fff; }
+.is-portrait .eye-label .s { font-size: 12px; color: #c9d3da; opacity: 1; }
+.is-portrait .eye-label[data-eye="cyber"] { border-color: rgba(25, 230, 240, 0.6); }
+.is-portrait [data-selected="cyber"] .eye-label[data-eye="cyber"] { background: rgba(10, 60, 70, 0.92); border-color: var(--cyan); }
+.is-portrait [data-selected="creative"] .eye-label[data-eye="creative"] { background: rgba(40, 44, 50, 0.95); border-color: #fff; }
+.is-portrait .home-hint { font-size: 13px; }
+.enter-btn { font: 600 14px var(--font-body); letter-spacing: 0.04em; text-transform: none; }
+@media (max-width: 400px) {
+  .is-portrait .eye-label .t { font-size: 13px; letter-spacing: 0.02em; }
+  .is-portrait .eye-label { padding: 10px 9px; }
+  .is-portrait .eye-label { grid-template-columns: 1fr; }
+  .is-portrait .eye-label .k { display: none; } /* the 01 / 02 index costs width the title needs */
+  .is-portrait .eye-label .s { grid-column: 1; }
+  .enter-btn { white-space: nowrap; padding-left: 18px; padding-right: 18px; }
+}

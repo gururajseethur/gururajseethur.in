@@ -1,0 +1,45 @@
+/* DESIGN TOKENS — mirror of src/config/theme.js plus Ion Indigo & Arctic Cyan portfolio palette. */
+:root {
+  /* Intro & eye canvas tokens (preserved for V3 main intro & cyber intro) */
+  --cyan: #19e6f0;
+  --cyan-soft: rgba(25, 230, 240, 0.35);
+  --cyan-deep: #0aa7c2;
+  --magenta: #ff2bd6;
+  --silver: #d9dde2;
+  --silver-dark: #7d848c;
+  --black: #000;
+  --near-black: #05070a;
+  --navy: #0a1626;
+  --navy-surface: #0e1d31;
+  --navy-line: rgba(120, 170, 230, 0.16);
+  --white: #f4f7fa;
+  --red: #e8203a;
+
+  /* Approved Ion Indigo & Arctic Cyan portfolio palette */
+  --indigo-bg: #050A19;
+  --indigo-surface: #0D1427;
+  --indigo-surface-elevated: #111B33;
+  --azure: #3C9DFF;
+  --ion-violet: #9A7AFF;
+  --arctic-cyan: #8FDCFF;
+  --ice-white: #F1F7FF;
+  --ice-muted: rgba(241, 247, 255, 0.72);
+  --ice-subtle: rgba(241, 247, 255, 0.52);
+  --indigo-border: rgba(143, 220, 255, 0.16);
+  --indigo-border-strong: rgba(60, 157, 255, 0.42);
+  --violet-border: rgba(154, 122, 255, 0.34);
+
+  --font-terminal: "Share Tech Mono", ui-monospace, monospace;
+  --font-display: Orbitron, "Share Tech Mono", sans-serif;
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --focus: 0 0 0 2px #050A19, 0 0 0 4px var(--arctic-cyan);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  /* Dot grid shared by the cyber intro's final frame and portfolio backdrop. */
+  --dot-grid: radial-gradient(rgba(143, 220, 255, 0.18) 0.9px, transparent 1.3px);
+}
